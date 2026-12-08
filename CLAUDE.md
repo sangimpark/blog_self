@@ -8,11 +8,13 @@
 @guide/writing-guide.md
 
 ## 저장소 흐름
-1. 사용자가 `templates/brief.md` 양식으로 정보를 준다.
-2. `templates/post.md`를 바탕으로 `drafts/YYYY-MM-DD-슬러그.md`에 초안을 쓴다.
-3. 사용자 검토가 끝나면 `ready/`로 옮긴다. 어사이드는 여기 파일을 연다.
-4. 게시 후 `published/`로 옮기고 메타 정보에 게시 URL·날짜를 적는다.
-5. 발행본(최종 게시 글)을 받으면 초안과 비교해 `guide/writing-guide.md`의 "누적 학습 노트"를 갱신한다.
+단계별 내용은 작성지침의 "작업 흐름"을 따른다. 파일은 이렇게 움직인다.
+1. 경험 정리 → `drafts/YYYY-MM-DD-슬러그-notes.md`
+2. 키워드 후보 → `topics.md`에 "조회 대기"
+3. 조회 결과 → `topics.md`에 메인·서브 키워드와 조회일
+4. 초안 → `drafts/YYYY-MM-DD-슬러그.md`
+5. 사용자 검토 후 → `ready/` (어사이드가 여기 파일을 연다)
+6. 게시 후 → `published/`, 메타 정보에 게시 URL·날짜 기록. 발행본을 받으면 학습 노트 갱신.
 
 ## 이 환경의 제약
 - 클라우드 세션은 네이버 블로그와 키워드마스터를 직접 열 수 없다. 키워드 조회는 사용자가 Claude in Chrome(사용자 PC의 크롬)으로 하고, 결과를 붙여넣거나 `topics.md`에 적는다. 그 결과만 쓴다.
