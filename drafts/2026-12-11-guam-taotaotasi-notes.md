@@ -1,4 +1,4 @@
-# 경험 정리: 괌 타오타오타시 (Taotao Tasi 비치 디너쇼)
+# 경험 정리: 괌 타오타오타씨 (Taotao Tasi 비치 디너쇼)
 
 상태: 초안 작성 (drafts/2026-12-11-guam-taotaotasi.md)
 글 성격: CPA 후보 (공연 티켓)
