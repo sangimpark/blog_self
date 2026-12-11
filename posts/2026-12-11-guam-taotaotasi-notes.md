@@ -1,6 +1,6 @@
 # 경험 정리: 괌 타오타오타씨 (Taotao Tasi 비치 디너쇼)
 
-상태: 초안 작성 (drafts/2026-12-11-guam-taotaotasi.md)
+상태: 게시됨 (초안 posts/2026-12-11-guam-taotaotasi.md, 발행본 posts/2026-12-11-guam-taotaotasi-published.md)
 글 성격: CPA 후보 (공연 티켓)
 
 ## 사전 리서치 (2026-12-11 웹 검색, 본문 직접 사용 금지)
