@@ -31,6 +31,10 @@
 - 힐튼 공식 다이닝 페이지에는 가격 표기 없음
 - 출처: visitguam.com/listing/islander-terrace/357/, /1725/, visitguam.com 이벤트 "Hilton Happenings @ Islander Terrace - April 2026", hilton.com/en/hotels/gumhitw-hilton-guam-resort-and-spa/dining, opentable islander-terrace
 
+## 공식 홈페이지 확인 (사용자, 2026-12-16)
+- hiltonguamresort.com/dining-venues/islander-terrace: 조식 성인 30달러, 브런치 55달러
+- 비짓괌의 브런치 40/20달러는 틀린 정보였음. 비짓괌은 보조 출처로만 쓴다
+
 ## 사용자 답변 (2026-12-16)
 - 식당: 아일랜더 테라스 맞음. 다이아몬드 혜택으로 무료, 아이는 만 4세라 무료
 - 날짜 11/26, 11/27 맞음. 8시 기준 대기 없음
