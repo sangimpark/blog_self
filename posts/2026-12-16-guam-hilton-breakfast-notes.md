@@ -32,7 +32,8 @@
 - 출처: visitguam.com/listing/islander-terrace/357/, /1725/, visitguam.com 이벤트 "Hilton Happenings @ Islander Terrace - April 2026", hilton.com/en/hotels/gumhitw-hilton-guam-resort-and-spa/dining, opentable islander-terrace
 
 ## 공식 홈페이지 확인 (사용자, 2026-12-16)
-- hiltonguamresort.com/dining-venues/islander-terrace: 조식 성인 30달러, 브런치 55달러
+- hiltonguamresort.com/dining-venues/islander-terrace (스크린샷): 조식 매일 6:00~10:00, 성인 30 / 어린이(5~11세) 15달러. 일요일 브런치 11:00~14:00, 성인 55 / 어린이 27.5달러. 가격마다 * 표시 (뜻 확인 필요)
+- 비짓괌의 조식 시작 6:30도 틀렸음
 - 비짓괌의 브런치 40/20달러는 틀린 정보였음. 비짓괌은 보조 출처로만 쓴다
 
 ## 사용자 답변 (2026-12-16)
