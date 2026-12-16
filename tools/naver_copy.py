@@ -2,10 +2,10 @@
 
 서식 규칙 (작성지침 "네이버 서식"):
 - `## 소주제` → <blockquote>, 글자 24px. 네이버 인용구로 바뀌는 것 확인 (2026-12-16)
-- 한 줄 전체 `**소항목**` → 파란색 굵게, 바로 아래 문단과 붙여 쓴다
+- 한 줄 전체 `**소항목**` → 파란색 굵게 19px, 바로 아래 문단과 붙여 쓴다
 - 문단 사이에는 빈 줄(<p><br></p>)을 넣는다. 네이버 에디터는 문단 여백을 버리기 때문
 - `💬`로 시작하는 줄 → 초록색 굵게
-- 본문 가운데 정렬, 배경색 없음
+- 본문·표 16px, 가운데 정렬, 배경색 없음
 - [이미지/지도/영상/링크 자리]·(사진 캡션) → 회색 자리표시
 - 앞부분 메타 정보와 "보완할 부분" 이후는 넣지 않는다
 
@@ -28,7 +28,7 @@ def para(lines):
     if first.startswith("## "):
         return f'<blockquote style="margin:0;text-align:center;color:#666666"><span style="font-size:24px">{inline(first[3:])}</span></blockquote>'
     if re.fullmatch(r"\*\*[^*]+\*\*", first) and len(lines) == 1:
-        return "HEAD" + f'<p style="{BASE};font-size:17px;font-weight:bold;color:{BLUE}">{inline(first[2:-2])}</p>'
+        return "HEAD" + f'<p style="{BASE};font-size:19px;font-weight:bold;color:{BLUE}">{inline(first[2:-2])}</p>'
     if first.startswith("|"):
         return table(lines)
     if first == "---":
@@ -48,7 +48,7 @@ def para(lines):
 
 def table(lines):
     rows = [r.strip().strip("|").split("|") for r in lines if not re.fullmatch(r"\|?[\s:|-]+\|?", r.strip())]
-    td = f"border:1px solid #dddddd;padding:8px 10px;text-align:center;color:{INK};font-size:15px"
+    td = f"border:1px solid #dddddd;padding:8px 10px;text-align:center;color:{INK};font-size:16px"
     h = "".join(f'<th style="{td};font-weight:bold">{inline(c.strip())}</th>' for c in rows[0])
     b = "".join("<tr>" + "".join(f'<td style="{td}">{inline(c.strip())}</td>' for c in r) + "</tr>" for r in rows[1:])
     return f'<table style="border-collapse:collapse;margin:0 auto 16px"><tr>{h}</tr>{b}</table>'
