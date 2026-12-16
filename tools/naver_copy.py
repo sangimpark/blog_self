@@ -1,7 +1,9 @@
 """posts/*.md 초안을 네이버 블로그 붙여넣기용 HTML로 바꾼다.
 
 서식 규칙 (작성지침 "네이버 서식"):
-- `## 소주제`, 한 줄 전체 `**소항목**` → 파란색 굵게
+- `## 소주제` → <blockquote> (네이버 인용구로 바뀌는지 시험 중). 안 바뀌면 붙인 뒤 인용구로 직접 바꾼다
+- 한 줄 전체 `**소항목**` → 파란색 굵게, 바로 아래 문단과 붙여 쓴다
+- 문단 사이에는 빈 줄(<p><br></p>)을 넣는다. 네이버 에디터는 문단 여백을 버리기 때문
 - `💬`로 시작하는 줄 → 초록색 굵게
 - 본문 가운데 정렬, 배경색 없음
 - [이미지/지도/영상/링크 자리]·(사진 캡션) → 회색 자리표시
@@ -12,7 +14,8 @@
 import html, re, sys
 
 BLUE, GREEN, INK, GRAY = "#0078cb", "#00a84b", "#333333", "#999999"
-BASE = f"margin:0 0 16px;text-align:center;color:{INK};font-size:16px;line-height:1.8"
+BASE = f"margin:0;text-align:center;color:{INK};font-size:16px;line-height:1.8"
+GAP = f'<p style="{BASE}"><br></p>'
 
 
 def inline(t):
@@ -23,9 +26,9 @@ def inline(t):
 def para(lines):
     first = lines[0].strip()
     if first.startswith("## "):
-        return f'<p style="{BASE};margin-top:40px;font-size:20px;font-weight:bold;color:{BLUE}">{inline(first[3:])}</p>'
+        return f'<blockquote style="margin:0;text-align:center;font-size:20px;color:#666666">{inline(first[3:])}</blockquote>'
     if re.fullmatch(r"\*\*[^*]+\*\*", first) and len(lines) == 1:
-        return f'<p style="{BASE};margin-top:28px;font-size:17px;font-weight:bold;color:{BLUE}">{inline(first[2:-2])}</p>'
+        return "HEAD" + f'<p style="{BASE};font-size:17px;font-weight:bold;color:{BLUE}">{inline(first[2:-2])}</p>'
     if first.startswith("|"):
         return table(lines)
     if first == "---":
@@ -58,7 +61,16 @@ def convert(md):
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.split(r"\n---\n보완할 부분", body)[0]
     blocks = [b.splitlines() for b in re.split(r"\n\s*\n", body.strip()) if b.strip()]
-    return meta.get("제목", ""), "\n".join(p for p in map(para, blocks) if p)
+    parts, out = [p for p in map(para, blocks) if p], []
+    for i, p in enumerate(parts):
+        head = p.startswith("HEAD")
+        if head:
+            p = p[4:]
+        if out and not out[-1].endswith("<!--h-->"):
+            out.append(GAP)
+        out.append(p + ("<!--h-->" if head else ""))
+    html_ = "\n".join(out).replace("<!--h-->", "")
+    return meta.get("제목", ""), html_
 
 
 PAGE = """<!DOCTYPE html>
