@@ -1,7 +1,7 @@
 """posts/*.md 초안을 네이버 블로그 붙여넣기용 HTML로 바꾼다.
 
 서식 규칙 (작성지침 "네이버 서식"):
-- `## 소주제` → <blockquote> (네이버 인용구로 바뀌는지 시험 중). 안 바뀌면 붙인 뒤 인용구로 직접 바꾼다
+- `## 소주제` → <blockquote>, 글자 24px. 네이버 인용구로 바뀌는 것 확인 (2026-12-16)
 - 한 줄 전체 `**소항목**` → 파란색 굵게, 바로 아래 문단과 붙여 쓴다
 - 문단 사이에는 빈 줄(<p><br></p>)을 넣는다. 네이버 에디터는 문단 여백을 버리기 때문
 - `💬`로 시작하는 줄 → 초록색 굵게
@@ -26,7 +26,7 @@ def inline(t):
 def para(lines):
     first = lines[0].strip()
     if first.startswith("## "):
-        return f'<blockquote style="margin:0;text-align:center;font-size:20px;color:#666666">{inline(first[3:])}</blockquote>'
+        return f'<blockquote style="margin:0;text-align:center;color:#666666"><span style="font-size:24px">{inline(first[3:])}</span></blockquote>'
     if re.fullmatch(r"\*\*[^*]+\*\*", first) and len(lines) == 1:
         return "HEAD" + f'<p style="{BASE};font-size:17px;font-weight:bold;color:{BLUE}">{inline(first[2:-2])}</p>'
     if first.startswith("|"):
