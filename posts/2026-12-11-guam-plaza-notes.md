@@ -1,6 +1,6 @@
 # 경험 정리: 괌 플라자 리조트
 
-상태: 초안 작성 (posts/2026-12-11-guam-plaza.md)
+상태: 게시됨 (초안 posts/2026-12-11-guam-plaza.md, 발행본 posts/2026-12-11-guam-plaza-published.md)
 글 성격: CPA (숙소)
 메인 키워드: 괌 플라자 리조트 / 서브: 괌 0.5박 호텔, 괌 플라자 호텔(병기)
 
