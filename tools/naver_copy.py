@@ -7,7 +7,7 @@
 - `💬`로 시작하는 줄 → 초록색 굵게
 - 본문·표 16px, 가운데 정렬, 배경색 없음
 - [이미지/지도/영상/링크 자리]·(사진 캡션) → 회색 자리표시
-- 앞부분 메타 정보와 "보완할 부분" 이후는 넣지 않는다
+- 앞부분 메타 정보와 "보완할 부분" 이후는 넣지 않는다. 단 `#태그` 줄은 본문 맨 끝에 붙인다 (사용자 요청 2026-12-18)
 
 사용: python3 tools/naver_copy.py posts/글.md 출력.html
 """
@@ -59,7 +59,10 @@ def convert(md):
     meta = dict(re.findall(r"^(\S+):\s*(.*)$", m.group(1), re.M)) if m else {}
     body = md[m.end():] if m else md
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    body = re.split(r"\n---\n보완할 부분", body)[0]
+    body, *rest = re.split(r"\n---\n보완할 부분", body)
+    tags = [l.strip() for l in "".join(rest).splitlines() if re.match(r"#[^#\s]", l.strip())]
+    if tags:
+        body = body.rstrip() + "\n\n" + "\n".join(tags)
     blocks = [b.splitlines() for b in re.split(r"\n\s*\n", body.strip()) if b.strip()]
     parts, out = [p for p in map(para, blocks) if p], []
     for i, p in enumerate(parts):
