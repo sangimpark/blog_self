@@ -4,10 +4,10 @@
 서브키워드: 투몬비치 (병기), 아이랑·노을·가는 법 (본문·해시태그)
 글성격: 정보형
 방문일: 2026-11-23 (월) 12:40쯤, 2026-11-24 (화) 오후 4시 이후
-상태: 준비됨
+상태: 게시됨 (발행본 posts/2026-12-21-guam-tumon-beach-published.md)
 복사용 페이지: https://claude.ai/artifact/McNyGUUiyo5heT4WYizVP3 (2026-12-21)
-게시URL:
-게시일:
+게시URL: https://blog.naver.com/yukino3333/224525380549
+게시일: 2026-12-21
 ---
 
 ✅ 한눈에 요약
